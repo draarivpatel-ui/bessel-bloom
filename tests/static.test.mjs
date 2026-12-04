@@ -143,12 +143,13 @@ test("HTML uses a local stylesheet and favicon", () => {
   assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="\.\/favicon\.svg">/);
 });
 
-// The only absolute URLs allowed in the page shell are the two first-party social preview image tags.
+// The only absolute URLs allowed in the page shell are first-party Open Graph and Twitter social metadata tags.
 const socialImageTags = /<meta (?:property="og:image"|name="twitter:image") content="https:\/\/aariv\.xyz\/bessel-bloom\/docs\/studio-desktop\.png">/g;
+const firstPartySocialUrlTags = /<meta (?:property="og:(?:image|url)"|name="twitter:image") content="https:\/\/aariv\.xyz\/bessel-bloom(?:\/[^"]*)?">/g;
 
 test("runtime files contain no external HTTP or HTTPS references", () => {
   assert.equal((html.match(socialImageTags) || []).length, 2, "social image tags must use the first-party preview PNG");
-  const runtimeFiles = [html.replace(socialImageTags, ""), css, app, readProjectFile("src/bessel.js"), readProjectFile("src/eigenmodes.js"), readProjectFile("src/stl.js")];
+  const runtimeFiles = [html.replace(firstPartySocialUrlTags, ""), css, app, readProjectFile("src/bessel.js"), readProjectFile("src/eigenmodes.js"), readProjectFile("src/stl.js")];
   for (const contents of runtimeFiles) {
     assert.equal(/https?:\/\//.test(contents), false, "runtime file contains an external URL");
   }
