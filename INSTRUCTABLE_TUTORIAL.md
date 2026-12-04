@@ -10,7 +10,7 @@ The project is intentionally honest about its physical artifact status: I did no
 
 ![BesselBloom hero image showing layered circular membrane eigenmodes](assets/instructables-hero.png)
 
-Interactive live demo: [https://aariv.xyz/bessel-bloom/](https://aariv.xyz/bessel-bloom/)
+**Live demo placeholder:** [https://aariv.xyz/bessel-bloom/](https://aariv.xyz/bessel-bloom/)
 
 There are no external CDNs, no analytics, and no runtime package dependencies, and the application makes no network requests after the page has loaded. Step 3 also shows how to run the same app from a local copy of the project folder.
 
@@ -102,11 +102,11 @@ BesselBloom includes a verified table for m = 0 through 5 and n = 1 through 4. T
 
 ## Step 3: open the interactive demo
 
-Open the live demo in any modern browser:
+The planned public demo URL is:
 
 [https://aariv.xyz/bessel-bloom/](https://aariv.xyz/bessel-bloom/)
 
-To run the same app from a local copy of the project folder, use the included local file server. From the project directory run:
+Until deployment is confirmed, run the app from a local copy of the project folder with the included local file server. From the project directory run:
 
 ```bash
 cd bessel-bloom
@@ -225,7 +225,7 @@ The test script is:
 node --test tests/*.test.mjs
 ```
 
-The suite contains 160 focused tests in the current release. It independently checks Bessel function values, zeros, recurrences, eigenmode geometry, STL topology, binary serialization, ASCII serialization, the strict content security policy, the absence of external runtime dependencies, key accessibility attributes, and text hygiene.
+The suite contains 161 focused tests in the current release. It independently checks Bessel function values, zeros, recurrences, eigenmode geometry, STL topology, binary serialization, ASCII serialization, the strict content security policy, the absence of external runtime dependencies, key accessibility attributes, and text hygiene.
 
 ## Step 12: why this fits Made with Math
 

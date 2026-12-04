@@ -10,6 +10,7 @@ const html = readProjectFile("index.html");
 const css = readProjectFile("styles.css");
 const app = readProjectFile("src/app.js");
 const tutorial = readProjectFile("INSTRUCTABLE_TUTORIAL.md");
+const readme = readProjectFile("README.md");
 const packageJson = JSON.parse(readProjectFile("package.json"));
 const server = readProjectFile("serve.mjs");
 
@@ -287,9 +288,12 @@ test("tutorial uses honest zero physical print framing", () => {
   assert.match(tutorial, /printing is optional/);
 });
 
-test("tutorial includes an interactive live demo link", () => {
-  assert.match(tutorial, /\[https:\/\/aariv\.xyz\/bessel-bloom\/\]\(https:\/\/aariv\.xyz\/bessel-bloom\/\)/);
-  assert.doesNotMatch(tutorial, /localhost/i, "tutorial still points readers at a localhost address");
+test("demo URL is labeled as a placeholder until deployment", () => {
+  assert.match(tutorial, /Live demo placeholder/i);
+  assert.match(readme, /Live demo placeholder/i);
+  assert.doesNotMatch(tutorial, /Interactive live demo|Open the live demo/i);
+  assert.doesNotMatch(readme, /^Live demo:/im);
+  assert.doesNotMatch(tutorial, /localhost:\/\/|http:\/\/localhost/i, "tutorial still points readers at a localhost address");
 });
 
 test("tutorial includes a step by step Bessel derivation", () => {
