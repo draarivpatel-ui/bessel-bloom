@@ -294,8 +294,14 @@ test("tutorial includes the exact required AI disclosure", () => {
 });
 
 test("tutorial uses honest zero physical print framing", () => {
-  assert.match(tutorial, /I did not manufacture a physical print for this entry\./);
+  assert.match(tutorial, /no physical print was manufactured for this entry\./i);
   assert.match(tutorial, /printing is optional/);
+});
+
+test("tutorial and app avoid paste ready first person promotional prose", () => {
+  assert.doesNotMatch(tutorial, /what I made|I did not|I built|I reviewed/i);
+  assert.doesNotMatch(tutorial, /paste[ -]ready/i);
+  assert.doesNotMatch(html, /paste[ -]ready/i);
 });
 
 test("demo URL is labeled as a placeholder until deployment", () => {

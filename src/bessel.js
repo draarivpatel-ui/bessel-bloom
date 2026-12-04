@@ -129,6 +129,30 @@ export function besselJAsymptotic(order, x) {
   return amplitude * (Math.cos(omega) * evenSum - Math.sin(omega) * oddSum);
 }
 
+export function besselJMiller(order, x) {
+  assertIntegerOrder(order);
+  assertFiniteArgument(x);
+  if (order < 0 || x <= 0) {
+    throw new RangeError("Miller recurrence expects a nonnegative order and positive argument");
+  }
+
+  const highest = Math.ceil(Math.max(order, x) + Math.sqrt(72 * Math.max(x, 1)) + 30);
+  if (highest > 20000) {
+    throw new RangeError("combined order and argument are too large for the recurrence evaluator");
+  }
+  const values = new Array(highest + 2).fill(0);
+  values[highest] = 1;
+  for (let k = highest; k >= 1; k -= 1) {
+    values[k - 1] = (2 * k / x) * values[k] - values[k + 1];
+  }
+
+  let normalizer = values[0];
+  for (let k = 2; k <= highest; k += 2) {
+    normalizer += 2 * values[k];
+  }
+  return values[order] / normalizer;
+}
+
 export function besselJ(order, x) {
   assertIntegerOrder(order);
   assertFiniteArgument(x);
@@ -142,7 +166,13 @@ export function besselJ(order, x) {
     return (order % 2 === 0 ? 1 : -1) * reflected;
   }
 
-  return x >= ASYMPTOTIC_THRESHOLD ? besselJAsymptotic(order, x) : besselJSeries(order, x);
+  if (x < ASYMPTOTIC_THRESHOLD) {
+    return besselJSeries(order, x);
+  }
+  if (x <= Math.max(100, 4 * order + 40)) {
+    return besselJMiller(order, x);
+  }
+  return besselJAsymptotic(order, x);
 }
 
 export function besselJDerivative(order, x) {

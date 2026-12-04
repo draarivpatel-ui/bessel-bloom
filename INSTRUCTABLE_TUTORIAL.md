@@ -2,11 +2,11 @@
 
 This is an AI-assisted CAD and creative coding project.
 
-## Introduction: what I made
+## Introduction: project overview
 
 BesselBloom is an interactive circular membrane eigenmode explorer and parametric STL generator. It solves the classical vibrating circular drum equation in the browser, draws the nodal circles and nodal diameters of Bessel eigenmodes, previews the selected mode as a three dimensional relief, and exports a watertight medallion STL with one click.
 
-The project is intentionally honest about its physical artifact status: I did not manufacture a physical print for this entry. The finished artifact is a verified mathematical model and parametric CAD generator. The exported STL is ready for slicing, but printing is optional rather than required for understanding or evaluating the mathematics.
+The project is intentionally honest about its physical artifact status: no physical print was manufactured for this entry. The finished artifact is a verified mathematical model and parametric CAD generator. The exported STL is ready for slicing, but printing is optional rather than required for understanding or evaluating the mathematics.
 
 ![BesselBloom hero image showing layered circular membrane eigenmodes](assets/instructables-hero.png)
 
@@ -200,7 +200,7 @@ The demo is designed for quick evaluation:
 
 ## Step 10: optional slicing notes, with honest print status
 
-I did not physically print the medallion for this project. These are therefore untested starting points rather than claims of a successful print:
+No medallion was physically printed for this project. These are therefore untested starting points rather than claims of a successful print:
 
 - Material: PLA
 - Orientation: flat bottom on the build plate
@@ -225,7 +225,7 @@ The test script is:
 node --test tests/*.test.mjs
 ```
 
-The suite contains 161 focused tests in the current release. It independently checks Bessel function values, zeros, recurrences, eigenmode geometry, STL topology, binary serialization, ASCII serialization, the strict content security policy, the absence of external runtime dependencies, key accessibility attributes, and text hygiene.
+The suite contains 167 focused tests in the current release. It independently checks Bessel function values, zeros, recurrences, eigenmode geometry, STL topology, binary serialization, ASCII serialization, the strict content security policy, the absence of external runtime dependencies, key accessibility attributes, and text hygiene.
 
 ## Step 12: why this fits Made with Math
 

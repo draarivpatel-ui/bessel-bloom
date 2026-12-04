@@ -189,6 +189,17 @@ test("asymptotic helper rejects arguments that are too small", () => {
   assert.throws(() => besselJAsymptotic(0, 7.5), RangeError);
 });
 
+test("recurrence bridge keeps high order midrange values accurate", () => {
+  assertClose(besselJ(7, 13), -0.2405709495861605, 2e-12, "J7 at 13");
+  assertClose(besselJ(7, 15), 0.03446365541895916, 2e-12, "J7 at 15");
+  assertClose(besselJ(8, 20), -0.07386892884075025, 2e-12, "J8 at 20");
+});
+
+test("recurrence bridge avoids power series cancellation at x 50", () => {
+  assertClose(besselJ(8, 50), 0.10405856317363926, 2e-12, "J8 at 50");
+  assertClose(besselJ(10, 50), -0.11384784914946938, 2e-12, "J10 at 50");
+});
+
 test("root finder rejects invalid input", () => {
   assert.throws(() => findBesselZero(-1, 1), RangeError);
   assert.throws(() => findBesselZero(0, 0), RangeError);

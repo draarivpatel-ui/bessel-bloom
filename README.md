@@ -43,12 +43,12 @@ Run the test suite from the project folder:
 npm test
 ```
 
-`npm test` runs `node --test tests/*.test.mjs` with the Node.js built-in test runner. The suite contains 161 tests in five files:
+`npm test` runs `node --test tests/*.test.mjs` with the Node.js built-in test runner. The suite contains 167 tests in five files:
 
-- `tests/bessel.test.mjs` (52 tests): Bessel function values, the 24 tabulated zeros, recurrence identities, and the root finder
+- `tests/bessel.test.mjs` (54 tests): Bessel function values, the 24 tabulated zeros, recurrence identities, and the root finder
 - `tests/eigenmodes.test.mjs` (21 tests): eigenmode geometry, nodal circles, nodal diameters, and orthogonality
 - `tests/stl.test.mjs` (38 tests): mesh topology, manifold validation, and the ASCII and binary STL serializers
-- `tests/static.test.mjs` (49 tests): the content security policy, accessibility attributes, dependency checks, and text hygiene
+- `tests/static.test.mjs` (50 tests): the content security policy, accessibility attributes, dependency checks, and text hygiene
 - `tests/server.test.mjs` (1 test): encoded document root traversal regression coverage
 
 ## Documentation
