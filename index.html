@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BesselBloom is an interactive circular membrane eigenmode explorer and parametric STL generator.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; worker-src 'none'; manifest-src 'self'">
+  <title>BesselBloom - Circular Membrane Eigenmode Explorer</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Instructables Made with Math project</p>
+      <h1>BesselBloom</h1>
+      <p class="tagline">Interactive circular membrane eigenmode explorer and parametric STL generator.</p>
+      <p class="hero-text">Solve the vibrating circular drum equation, inspect nodal circles and diameters, orbit a relief preview, and export a watertight printable medallion directly in your browser.</p>
+      <div class="button-row">
+        <a class="button-link" href="#explorer-heading">Explore the math</a>
+        <button class="primary-action" id="demo-button" type="button">Run 30s judge demo</button>
+      </div>
+    </div>
+    <div class="hero-card" aria-labelledby="hero-card-title">
+      <h2 id="hero-card-title">Offline first</h2>
+      <ul class="check-list">
+        <li>No runtime dependencies</li>
+        <li>No external CDN requests</li>
+        <li>ASCII and binary STL export</li>
+        <li>In-page numerical self tests</li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="panel" aria-labelledby="explorer-heading">
+      <div class="section-heading">
+        <p class="eyebrow">1. Choose an eigenmode</p>
+        <h2 id="explorer-heading">Circular membrane controls</h2>
+      </div>
+      <div class="control-grid">
+        <div class="control-block">
+          <label for="mode-order">Angular order m</label>
+          <select id="mode-order">
+            <option value="0" selected>0 - radially symmetric</option>
+            <option value="1">1 - one nodal diameter</option>
+            <option value="2">2 - two nodal diameters</option>
+            <option value="3">3 - three nodal diameters</option>
+            <option value="4">4 - four nodal diameters</option>
+            <option value="5">5 - five nodal diameters</option>
+          </select>
+        </div>
+        <div class="control-block">
+          <label for="mode-ordinal">Radial ordinal n</label>
+          <select id="mode-ordinal">
+            <option value="1" selected>1 - boundary circle only</option>
+            <option value="2">2 - one interior circle</option>
+            <option value="3">3 - two interior circles</option>
+            <option value="4">4 - three interior circles</option>
+          </select>
+        </div>
+        <div class="control-block">
+          <label for="amplitude-input">Relief amplitude in mm</label>
+          <input id="amplitude-input" type="number" min="0.5" max="4.5" step="0.1" value="3.5">
+        </div>
+        <div class="control-block">
+          <label for="radius-input">Medallion radius in mm</label>
+          <input id="radius-input" type="number" min="20" max="60" step="1" value="30">
+        </div>
+        <div class="control-block">
+          <label for="mesh-quality">STL mesh quality</label>
+          <select id="mesh-quality">
+            <option value="draft">Draft - fast preview</option>
+            <option value="standard" selected>Standard - balanced</option>
+            <option value="detailed">Detailed - high resolution</option>
+          </select>
+        </div>
+      </div>
+      <div class="mode-readout" id="mode-readout" role="status" aria-live="polite">
+        Loading mode data...
+      </div>
+    </section>
+
+    <div class="visual-grid">
+      <section class="panel visualization-panel" aria-labelledby="heatmap-heading">
+        <div class="section-heading">
+          <p class="eyebrow">2. Watch the vibration</p>
+          <h2 id="heatmap-heading">Animated polar membrane</h2>
+        </div>
+        <canvas id="heatmap-canvas" width="520" height="520" role="img" aria-label="Animated circular membrane heatmap with nodal circles and nodal diameters"></canvas>
+        <div class="legend" aria-label="Displacement color legend">
+          <span><span class="legend-swatch negative"></span>negative displacement</span>
+          <span><span class="legend-swatch zero"></span>nodal line</span>
+          <span><span class="legend-swatch positive"></span>positive displacement</span>
+        </div>
+        <div class="button-row">
+          <button id="pause-button" type="button">Pause animation</button>
+          <button id="phase-reset-button" type="button">Reset phase</button>
+        </div>
+        <p class="note">Reduced motion preference is respected. If your system requests reduced motion, the membrane starts paused and advances only when you press play.</p>
+      </section>
+
+      <section class="panel visualization-panel" aria-labelledby="relief-heading">
+        <div class="section-heading">
+          <p class="eyebrow">3. Inspect the relief</p>
+          <h2 id="relief-heading">Interactive isometric preview</h2>
+        </div>
+        <canvas id="relief-canvas" width="560" height="460" role="img" aria-label="Interactive three dimensional relief preview of the selected Bessel eigenmode"></canvas>
+        <div class="slider-grid">
+          <div class="control-block">
+            <label for="yaw-slider">Orbit yaw <span id="yaw-value">-35 degrees</span></label>
+            <input id="yaw-slider" type="range" min="-180" max="180" step="1" value="-35">
+          </div>
+          <div class="control-block">
+            <label for="pitch-slider">Tilt pitch <span id="pitch-value">54 degrees</span></label>
+            <input id="pitch-slider" type="range" min="25" max="78" step="1" value="54">
+          </div>
+        </div>
+        <p class="note">Drag on the preview to orbit, or use the keyboard accessible sliders. The preview uses the same parametric height field as the STL exporter.</p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="gallery-heading">
+      <div class="section-heading">
+        <p class="eyebrow">4. Compare the family</p>
+        <h2 id="gallery-heading">Three by three eigenmode gallery</h2>
+      </div>
+      <p>Select any tile to make that mode active. The gallery covers m 0 through 2 and n 1 through 3.</p>
+      <div class="gallery" id="mode-gallery"></div>
+      <noscript><p>The gallery requires JavaScript because every image is computed locally.</p></noscript>
+    </section>
+
+    <section class="panel export-panel" aria-labelledby="export-heading">
+      <div class="section-heading">
+        <p class="eyebrow">5. Export the artifact</p>
+        <h2 id="export-heading">One click parametric STL export</h2>
+      </div>
+      <p>The exporter closes the relief surface with a cylindrical rim and planar base. Edge incidence and orientation are checked before download.</p>
+      <dl class="mesh-summary" id="mesh-summary">
+        <div><dt>Triangles</dt><dd>pending</dd></div>
+        <div><dt>Vertices</dt><dd>pending</dd></div>
+        <div><dt>Manifold check</dt><dd>pending</dd></div>
+      </dl>
+      <div class="button-row">
+        <button class="primary-action" id="download-ascii-button" type="button">Download ASCII STL</button>
+        <button class="primary-action" id="download-binary-button" type="button">Download binary STL</button>
+      </div>
+      <p class="note" id="export-status" role="status" aria-live="polite">Ready to export.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="self-test-heading">
+      <div class="section-heading">
+        <p class="eyebrow">6. Verify the claims</p>
+        <h2 id="self-test-heading">In-page self test battery</h2>
+      </div>
+      <p>These browser executed checks verify every tabulated Bessel zero, the closed edge structure of the active STL mesh, exact triangle counts, and both STL serializers.</p>
+      <div class="button-row">
+        <button id="run-tests-button" type="button">Run self tests</button>
+      </div>
+      <ol class="test-list" id="self-test-list" aria-live="polite"></ol>
+    </section>
+
+    <section class="panel math-panel" aria-labelledby="math-heading">
+      <div class="section-heading">
+        <p class="eyebrow">The equation</p>
+        <h2 id="math-heading">Why Bessel functions appear</h2>
+      </div>
+      <p>For a uniform circular membrane fixed at radius 1, separation of variables in the wave equation produces radial factors J_m(alpha_mn r), angular factors cos(m theta), and harmonic time factors cos(c alpha_mn t). The boundary condition J_m(alpha_mn) = 0 selects the eigenvalues alpha_mn.</p>
+      <p>The number of interior nodal circles is n - 1. The number of nodal diameters is m. Every shape shown here is computed in the browser with no external numerical library.</p>
+      <p><a href="./INSTRUCTABLE_TUTORIAL.md">Read the complete paste ready Instructables tutorial</a></p>
+    </section>
+
+    <section class="panel demo-panel" aria-labelledby="demo-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Judge shortcut</p>
+        <h2 id="demo-heading">Thirty second guided demo</h2>
+      </div>
+      <p id="demo-caption" role="status" aria-live="polite">Press the judge demo button to tour six representative modes, watch the orbit, and finish with the self test battery.</p>
+      <label class="progress-label" for="demo-progress">Demo progress</label>
+      <progress id="demo-progress" max="30000" value="0">0 seconds</progress>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>BesselBloom is MIT licensed, dependency free, and computed locally. No print is required to understand or evaluate the mathematics.</p>
+  </footer>
+</body>
+</html>
