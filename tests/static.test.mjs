@@ -119,9 +119,19 @@ test("CSP blocks objects and forms", () => {
   assert.equal(cspDirective("form-action"), "'none'");
 });
 
-test("CSP sets a restrictive base URI and frame ancestors", () => {
+test("CSP sets a restrictive base URI and keeps frame ancestors in the server header", () => {
   assert.equal(cspDirective("base-uri"), "'none'");
-  assert.equal(cspDirective("frame-ancestors"), "'none'");
+  assert.equal(cspDirective("frame-ancestors"), undefined);
+  assert.ok(server.includes("frame-ancestors 'none'"));
+});
+
+test("headings stand without eyebrow or hero helper copy", () => {
+  assert.equal(html.includes('class="eyebrow"'), false);
+  assert.equal(html.includes('class="tagline"'), false);
+  assert.equal(html.includes('class="hero-text"'), false);
+  assert.equal(css.includes(".eyebrow"), false);
+  assert.equal(css.includes(".tagline"), false);
+  assert.equal(css.includes(".hero-text"), false);
 });
 
 test("HTML uses a local module script", () => {
@@ -328,6 +338,17 @@ test("local server sends strict security headers", () => {
   ]) {
     assert.ok(server.includes(required), `missing ${required}`);
   }
+});
+
+test("numeric controls write clamped values back on change", () => {
+  assert.match(app, /amplitudeInput\.addEventListener\("change"/);
+  assert.match(app, /radiusInput\.addEventListener\("change"/);
+  assert.match(app, /elements\.amplitudeInput\.value = String\(state\.amplitude\)/);
+  assert.match(app, /elements\.radiusInput\.value = String\(state\.radius\)/);
+});
+
+test("local server reports the bound ephemeral port", () => {
+  assert.ok(server.includes("server.address()?.port || port"));
 });
 
 test("local server imports only Node builtins", () => {

@@ -84,6 +84,7 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(port, "127.0.0.1", () => {
-  console.log(`BesselBloom is available at http://localhost:${port}/`);
+  const actualPort = server.address()?.port || port;
+  console.log(`BesselBloom is available at http://localhost:${actualPort}/`);
   console.log("Press Ctrl+C to stop the local offline server.");
 });

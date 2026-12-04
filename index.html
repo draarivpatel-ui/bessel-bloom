@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="BesselBloom is an interactive circular membrane eigenmode explorer and parametric STL generator.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; worker-src 'none'; manifest-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; manifest-src 'self'">
   <title>BesselBloom - Circular Membrane Eigenmode Explorer</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
@@ -15,10 +15,7 @@
 
   <header class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">Instructables Made with Math project</p>
       <h1>BesselBloom</h1>
-      <p class="tagline">Interactive circular membrane eigenmode explorer and parametric STL generator.</p>
-      <p class="hero-text">Solve the vibrating circular drum equation, inspect nodal circles and diameters, orbit a relief preview, and export a watertight printable medallion directly in your browser.</p>
       <div class="button-row">
         <a class="button-link" href="#explorer-heading">Explore the math</a>
         <button class="primary-action" id="demo-button" type="button">Run 30s judge demo</button>
@@ -38,7 +35,6 @@
   <main id="main-content">
     <section class="panel" aria-labelledby="explorer-heading">
       <div class="section-heading">
-        <p class="eyebrow">1. Choose an eigenmode</p>
         <h2 id="explorer-heading">Circular membrane controls</h2>
       </div>
       <div class="control-grid">
@@ -87,7 +83,6 @@
     <div class="visual-grid">
       <section class="panel visualization-panel" aria-labelledby="heatmap-heading">
         <div class="section-heading">
-          <p class="eyebrow">2. Watch the vibration</p>
           <h2 id="heatmap-heading">Animated polar membrane</h2>
         </div>
         <canvas id="heatmap-canvas" width="520" height="520" role="img" aria-label="Animated circular membrane heatmap with nodal circles and nodal diameters"></canvas>
@@ -105,7 +100,6 @@
 
       <section class="panel visualization-panel" aria-labelledby="relief-heading">
         <div class="section-heading">
-          <p class="eyebrow">3. Inspect the relief</p>
           <h2 id="relief-heading">Interactive isometric preview</h2>
         </div>
         <canvas id="relief-canvas" width="560" height="460" role="img" aria-label="Interactive three dimensional relief preview of the selected Bessel eigenmode"></canvas>
@@ -125,7 +119,6 @@
 
     <section class="panel" aria-labelledby="gallery-heading">
       <div class="section-heading">
-        <p class="eyebrow">4. Compare the family</p>
         <h2 id="gallery-heading">Three by three eigenmode gallery</h2>
       </div>
       <p>Select any tile to make that mode active. The gallery covers m 0 through 2 and n 1 through 3.</p>
@@ -135,7 +128,6 @@
 
     <section class="panel export-panel" aria-labelledby="export-heading">
       <div class="section-heading">
-        <p class="eyebrow">5. Export the artifact</p>
         <h2 id="export-heading">One click parametric STL export</h2>
       </div>
       <p>The exporter closes the relief surface with a cylindrical rim and planar base. Edge incidence and orientation are checked before download.</p>
@@ -153,7 +145,6 @@
 
     <section class="panel" aria-labelledby="self-test-heading">
       <div class="section-heading">
-        <p class="eyebrow">6. Verify the claims</p>
         <h2 id="self-test-heading">In-page self test battery</h2>
       </div>
       <p>These browser executed checks verify every tabulated Bessel zero, the closed edge structure of the active STL mesh, exact triangle counts, and both STL serializers.</p>
@@ -165,7 +156,6 @@
 
     <section class="panel math-panel" aria-labelledby="math-heading">
       <div class="section-heading">
-        <p class="eyebrow">The equation</p>
         <h2 id="math-heading">Why Bessel functions appear</h2>
       </div>
       <p>For a uniform circular membrane fixed at radius 1, separation of variables in the wave equation produces radial factors J_m(alpha_mn r), angular factors cos(m theta), and harmonic time factors cos(c alpha_mn t). The boundary condition J_m(alpha_mn) = 0 selects the eigenvalues alpha_mn.</p>
@@ -175,7 +165,6 @@
 
     <section class="panel demo-panel" aria-labelledby="demo-heading">
       <div class="section-heading">
-        <p class="eyebrow">Judge shortcut</p>
         <h2 id="demo-heading">Thirty second guided demo</h2>
       </div>
       <p id="demo-caption" role="status" aria-live="polite">Press the judge demo button to tour six representative modes, watch the orbit, and finish with the self test battery.</p>

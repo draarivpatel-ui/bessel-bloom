@@ -815,12 +815,30 @@ function bindControls() {
     }
   });
 
+  elements.amplitudeInput.addEventListener("change", () => {
+    const value = Number(elements.amplitudeInput.value);
+    if (elements.amplitudeInput.value !== "" && Number.isFinite(value)) {
+      state.amplitude = clamp(value, 0.5, 4.5);
+    }
+    elements.amplitudeInput.value = String(state.amplitude);
+    updateAll();
+  });
+
   elements.radiusInput.addEventListener("input", () => {
     const value = Number(elements.radiusInput.value);
     if (elements.radiusInput.value !== "" && Number.isFinite(value)) {
       state.radius = clamp(value, 20, 60);
       updateAll();
     }
+  });
+
+  elements.radiusInput.addEventListener("change", () => {
+    const value = Number(elements.radiusInput.value);
+    if (elements.radiusInput.value !== "" && Number.isFinite(value)) {
+      state.radius = clamp(value, 20, 60);
+    }
+    elements.radiusInput.value = String(state.radius);
+    updateAll();
   });
 
   elements.meshQuality.addEventListener("change", () => {
