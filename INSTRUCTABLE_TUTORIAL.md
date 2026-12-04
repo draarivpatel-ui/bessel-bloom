@@ -10,9 +10,9 @@ The project is intentionally honest about its physical artifact status: I did no
 
 ![BesselBloom hero image showing layered circular membrane eigenmodes](assets/instructables-hero.png)
 
-Interactive live demo link for a local run: [http://localhost:4173/](http://localhost:4173/)
+Interactive live demo: [https://aariv.xyz/bessel-bloom/](https://aariv.xyz/bessel-bloom/)
 
-The localhost link is deliberate. After the one command setup in Step 3, the demo runs entirely on your own machine. There are no external CDNs, no analytics, no runtime package dependencies, and no network requests from the application.
+There are no external CDNs, no analytics, and no runtime package dependencies, and the application makes no network requests after the page has loaded. Step 3 also shows how to run the same app from a local copy of the project folder.
 
 ## Supplies
 
@@ -100,20 +100,20 @@ The roots alpha_mn control both geometry and frequency.
 
 BesselBloom includes a verified table for m = 0 through 5 and n = 1 through 4. The in-page self test evaluates J_m(alpha_mn) for every table entry and reports the worst residual.
 
-## Step 3: run the interactive demo locally
+## Step 3: open the interactive demo
 
-From the project directory run:
+Open the live demo in any modern browser:
+
+[https://aariv.xyz/bessel-bloom/](https://aariv.xyz/bessel-bloom/)
+
+To run the same app from a local copy of the project folder, use the included local file server. From the project directory run:
 
 ```bash
 cd bessel-bloom
 node serve.mjs
 ```
 
-Then open the interactive live demo:
-
-[http://localhost:4173/](http://localhost:4173/)
-
-No `npm install` step is needed. The package has no runtime or development dependencies. The included server only serves local files on 127.0.0.1 and adds restrictive security headers.
+The server prints the address to open. By default it serves port 4173 on your own machine. No `npm install` step is needed. The package has no runtime or development dependencies. The included server only serves local files on 127.0.0.1 and adds restrictive security headers.
 
 If Node.js is unavailable, any static file server that supports JavaScript modules can serve the folder. The included server is preferred because it also sends the complete content security policy.
 
@@ -225,7 +225,7 @@ The test script is:
 node --test tests/*.test.mjs
 ```
 
-The suite contains 159 focused tests in the current release. It independently checks Bessel function values, zeros, recurrences, eigenmode geometry, STL topology, binary serialization, ASCII serialization, the strict content security policy, the absence of external runtime dependencies, key accessibility attributes, and text hygiene.
+The suite contains 160 focused tests in the current release. It independently checks Bessel function values, zeros, recurrences, eigenmode geometry, STL topology, binary serialization, ASCII serialization, the strict content security policy, the absence of external runtime dependencies, key accessibility attributes, and text hygiene.
 
 ## Step 12: why this fits Made with Math
 

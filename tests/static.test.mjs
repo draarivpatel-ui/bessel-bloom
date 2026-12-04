@@ -288,7 +288,8 @@ test("tutorial uses honest zero physical print framing", () => {
 });
 
 test("tutorial includes an interactive live demo link", () => {
-  assert.match(tutorial, /\[http:\/\/localhost:4173\/\]\(http:\/\/localhost:4173\/\)/);
+  assert.match(tutorial, /\[https:\/\/aariv\.xyz\/bessel-bloom\/\]\(https:\/\/aariv\.xyz\/bessel-bloom\/\)/);
+  assert.doesNotMatch(tutorial, /localhost/i, "tutorial still points readers at a localhost address");
 });
 
 test("tutorial includes a step by step Bessel derivation", () => {
