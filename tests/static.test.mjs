@@ -146,10 +146,12 @@ test("HTML uses a local stylesheet and favicon", () => {
 // The only absolute URLs allowed in the page shell are first-party Open Graph and Twitter social metadata tags.
 const socialImageTags = /<meta (?:property="og:image"|name="twitter:image") content="https:\/\/aariv\.xyz\/bessel-bloom\/docs\/studio-desktop\.png">/g;
 const firstPartySocialUrlTags = /<meta (?:property="og:(?:image|url)"|name="twitter:image") content="https:\/\/aariv\.xyz\/bessel-bloom(?:\/[^"]*)?">/g;
+const canonicalLinkTag = /<link rel="canonical" href="https:\/\/aariv\.xyz\/bessel-bloom\/" \/>/;
 
 test("runtime files contain no external HTTP or HTTPS references", () => {
   assert.equal((html.match(socialImageTags) || []).length, 2, "social image tags must use the first-party preview PNG");
-  const runtimeFiles = [html.replace(firstPartySocialUrlTags, ""), css, app, readProjectFile("src/bessel.js"), readProjectFile("src/eigenmodes.js"), readProjectFile("src/stl.js")];
+  assert.equal((html.match(canonicalLinkTag) || []).length, 1, "canonical link must use the first-party page URL");
+  const runtimeFiles = [html.replace(firstPartySocialUrlTags, "").replace(canonicalLinkTag, ""), css, app, readProjectFile("src/bessel.js"), readProjectFile("src/eigenmodes.js"), readProjectFile("src/stl.js")];
   for (const contents of runtimeFiles) {
     assert.equal(/https?:\/\//.test(contents), false, "runtime file contains an external URL");
   }
